@@ -1,0 +1,279 @@
+.main-container{
+  max-width:980px;
+  margin:28px auto;
+  padding:0 16px;
+}
+.hero{
+  background:linear-gradient(180deg, #0f172a22 0%, #1e293b11 100%);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+}
+.people-list ul{padding-left:18px}
+.people-list li{margin:8px 0;background:#fff;padding:10px;border-radius:8px;color:#0b1220}
+/* Button Styles */
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+}
+
+.btn-secondary {
+  background-color: #6b7280;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #4b5563;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.btn-edit {
+  background-color: #10b981;
+  color: white;
+  margin-right: 8px;
+}
+
+.btn-edit:hover {
+  background-color: #059669;
+}
+
+.btn-delete {
+  background-color: #ef4444;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #991b1b;
+}
+
+/* Products Section */
+.products {
+  margin-top: 32px;
+}
+
+.products h2 {
+  margin-bottom: 16px;
+  color: #0f172a;
+}
+
+.products-summary {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.products-summary h3 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.products-summary-list {
+  list-style: disc inside;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.products-summary-list li {
+  padding: 6px 0;
+  color: #374151;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.product-list {
+  list-style: disc inside;
+  padding-left: 18px;
+}
+
+.product-item {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-name-btn {
+  background: none;
+  border: none;
+  padding: 8px;
+  text-align: left;
+  flex: 1;
+  cursor: pointer;
+  color: #0f172a;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.product-name-btn:hover {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+.product-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.product-detail {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+  min-height: 300px;
+}
+
+.product-detail article {
+  margin: 0;
+}
+
+.product-detail h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #0f172a;
+}
+
+.product-detail p {
+  margin: 12px 0;
+  color: #374151;
+}
+
+.product-detail ul {
+  list-style-position: inside;
+  margin: 12px 0;
+  padding: 0;
+}
+
+.product-detail li {
+  padding: 6px 0;
+  color: #374151;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Articles Section */
+.articles {
+  text-align: left;
+}
+
+.articles ul {
+  list-style: disc inside;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.articles li {
+  margin-bottom: 16px;
+  color: #0b1220;
+}
+
+/* Product Form Styles */
+.product-form {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  max-width: 500px;
+}
+
+.product-form h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-actions {
+    width: 100%;
+  }
+}

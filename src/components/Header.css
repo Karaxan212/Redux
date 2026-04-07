@@ -1,0 +1,148 @@
+.site-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:12px 20px;
+  background:linear-gradient(90deg,#091126,#0f172a);
+  color:#fff;
+  box-shadow:0 2px 10px rgba(2,6,23,0.45);
+}
+.site-header .left,
+.site-header .center,
+.site-header .right{display:flex;align-items:center;gap:12px}
+
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;cursor:pointer}
+.logo{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#06b6d4,#3b82f6);
+  color:#041022;font-weight:700;font-size:1rem
+}
+.brand-name{font-weight:700;font-size:1.1rem}
+
+.nav ul{
+  list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center
+}
+.nav a{color:rgba(255,255,255,0.95);text-decoration:none;padding:6px 8px;border-radius:6px;transition:background .15s}
+.nav a:hover{background:rgba(255,255,255,0.05)}
+
+.search input{
+  width:300px;max-width:40vw;padding:8px 10px;border-radius:8px;border:0;background:#fff;color:#041022
+}
+.search input::placeholder{color:#6b7280}
+
+.cart{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;color:#fff;cursor:pointer;padding:6px 8px}
+.cart svg{display:block}
+.cart-count{background:#ef4444;color:#fff;padding:2px 6px;border-radius:999px;font-size:0.8rem}
+
+/* Ссылка на страницу TODO */
+.todos-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  border-radius: 6px;
+  background: transparent;
+  transition: background 0.2s;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.todos-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Авторизация / Профиль */
+.auth-links,
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-link {
+  padding: 6px 12px;
+  text-decoration: none;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.auth-link.login-link {
+  color: #06b6d4;
+  border-color: #06b6d4;
+}
+
+.auth-link.login-link:hover {
+  background: rgba(6, 182, 212, 0.1);
+}
+
+.auth-link.register-link {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+}
+
+.auth-link.register-link:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-email {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout-btn {
+  padding: 6px 12px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width:900px){
+  .search input{width:180px}
+  .nav ul{gap:10px}
+  
+  .user-email {
+    max-width: 120px;
+  }
+}
+
+@media (max-width:720px){
+  .site-header{flex-direction:column;align-items:stretch}
+  .center{order:2;margin-top:10px}
+  .search{order:3;margin-top:10px}
+  
+  .auth-links,
+  .user-profile {
+    justify-content: center;
+  }
+}
+
