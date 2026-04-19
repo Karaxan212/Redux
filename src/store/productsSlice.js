@@ -11,13 +11,22 @@ const productsSlice = createSlice({
   initialState,
   reducers: {
     setProducts: (state, action) => {
-      state.items = action.payload;
+      // Добавляем новые поля к существующим товарам
+      state.items = action.payload.map(product => ({
+        ...product,
+        likes: product.likes || 0,
+        isFavorite: product.isFavorite || false,
+        rating: product.rating || [],
+      }));
       state.error = null;
     },
     addProduct: (state, action) => {
       const newProduct = {
         ...action.payload,
         id: Date.now().toString(),
+        likes: 0,
+        isFavorite: false,
+        rating: [],
       };
       state.items.push(newProduct);
       state.error = null;
@@ -33,6 +42,28 @@ const productsSlice = createSlice({
       state.items = state.items.filter((p) => p.id !== action.payload);
       state.error = null;
     },
+    // Новый reducer для лайков
+    addLike: (state, action) => {
+      const product = state.items.find((p) => p.id === action.payload);
+      if (product) {
+        product.likes += 1;
+      }
+    },
+    // Новый reducer для избранного
+    toggleFavorite: (state, action) => {
+      const product = state.items.find((p) => p.id === action.payload);
+      if (product) {
+        product.isFavorite = !product.isFavorite;
+      }
+    },
+    // Новый reducer для рейтинга
+    addRating: (state, action) => {
+      const { id, rating } = action.payload;
+      const product = state.items.find((p) => p.id === id);
+      if (product && rating >= 1 && rating <= 5) {
+        product.rating.push(rating);
+      }
+    },
     setLoading: (state, action) => {
       state.loading = action.payload;
     },
@@ -47,6 +78,9 @@ export const {
   addProduct,
   updateProduct,
   deleteProduct,
+  addLike,
+  toggleFavorite,
+  addRating,
   setLoading,
   setError,
 } = productsSlice.actions;

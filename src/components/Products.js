@@ -6,9 +6,19 @@ import {
   addProduct,
   updateProduct,
   deleteProduct,
+  addLike,
+  toggleFavorite,
+  addRating,
 } from '../store/productsSlice';
 import { fetchWithDelay } from '../utils/fetchWithDelay';
 import ProductForm from './ProductForm';
+
+// Функция для расчёта средней оценки
+const getAverageRating = (ratings) => {
+  if (ratings.length === 0) return 0;
+  const sum = ratings.reduce((acc, rating) => acc + rating, 0);
+  return (sum / ratings.length).toFixed(1);
+};
 
 export default function Products({ list }) {
   const dispatch = useDispatch();
@@ -88,6 +98,19 @@ export default function Products({ list }) {
     setEditingProduct(null);
   };
 
+  // Новые обработчики
+  const handleAddLike = (id) => {
+    dispatch(addLike(id));
+  };
+
+  const handleToggleFavorite = (id) => {
+    dispatch(toggleFavorite(id));
+  };
+
+  const handleAddRating = (id, rating) => {
+    dispatch(addRating({ id, rating }));
+  };
+
   const currentProduct = products.find((p) => p.id === selectedId);
 
   return (
@@ -132,7 +155,35 @@ export default function Products({ list }) {
               >
                 {p.name} — {p.price}
               </button>
+              <div className="product-stats">
+                <span>Лайки: {p.likes}</span>
+                <span>Средняя оценка: {getAverageRating(p.rating)}</span>
+                {p.isFavorite && <span>⭐ Избранное</span>}
+              </div>
               <div className="product-actions">
+                <button
+                  className="btn btn-small btn-like"
+                  onClick={() => handleAddLike(p.id)}
+                >
+                  👍 Like ({p.likes})
+                </button>
+                <button
+                  className={`btn btn-small ${p.isFavorite ? 'btn-favorite-active' : 'btn-favorite'}`}
+                  onClick={() => handleToggleFavorite(p.id)}
+                >
+                  {p.isFavorite ? '❤️' : '🤍'} {p.isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+                </button>
+                <div className="rating-buttons">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      className="btn btn-small btn-rating"
+                      onClick={() => handleAddRating(p.id, star)}
+                    >
+                      {star}⭐
+                    </button>
+                  ))}
+                </div>
                 <Link
                   to={`/product/${p.id}`}
                   className="btn btn-small btn-view"
@@ -176,7 +227,36 @@ export default function Products({ list }) {
                   ))}
                 </ul>
               )}
+              <div className="product-stats-detail">
+                <p><strong>Лайки:</strong> {currentProduct.likes}</p>
+                <p><strong>Средняя оценка:</strong> {getAverageRating(currentProduct.rating)}</p>
+                <p><strong>Избранное:</strong> {currentProduct.isFavorite ? 'Да' : 'Нет'}</p>
+              </div>
               <div className="detail-actions">
+                <button
+                  className="btn btn-small btn-like"
+                  onClick={() => handleAddLike(currentProduct.id)}
+                >
+                  👍 Like ({currentProduct.likes})
+                </button>
+                <button
+                  className={`btn btn-small ${currentProduct.isFavorite ? 'btn-favorite-active' : 'btn-favorite'}`}
+                  onClick={() => handleToggleFavorite(currentProduct.id)}
+                >
+                  {currentProduct.isFavorite ? '❤️ Убрать из избранного' : '🤍 Добавить в избранное'}
+                </button>
+                <div className="rating-buttons">
+                  <span>Оценить: </span>
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      className="btn btn-small btn-rating"
+                      onClick={() => handleAddRating(currentProduct.id, star)}
+                    >
+                      {star}⭐
+                    </button>
+                  ))}
+                </div>
                 <button
                   className="btn btn-primary"
                   onClick={() => handleEditProduct(currentProduct)}
